@@ -11,8 +11,13 @@
 Apply Changelog entries to the docs
 ===================================
 
-Whenever a change to the TYPO3 Core potentially affects the users a changelog
-entry is created or edited, for example:
+When a change in the TYPO3 Core potentially affects users, the Core team
+creates or edits a
+`changelog entry <https://docs.typo3.org/permalink/changelog:start>`_. The
+documentation must then be updated to match, often by adding a version directive
+that links back to the original changelog entry. For example, the following
+directive tells readers that a hook is deprecated in version 12.3 and what to
+use instead:
 
 ..  deprecated:: 12.3
     :changelog: deprecation-100307-1679924603
@@ -22,12 +27,13 @@ entry is created or edited, for example:
     :php-short:`\TYPO3\CMS\Core\Authentication\Event\BeforeUserLogoutEvent` instead.
 
 ..  seealso::
-    See :ref:`What belongs in a version directive <rest-versions-what-belongs-in-directive>`
-    for what belongs in the directive body versus the regular text around it.
+    Version directives are removed after one or two versions, so only put
+    temporary information in them, such as how to migrate. See
+    :ref:`What belongs in a version directive <rest-versions-what-belongs-in-directive>`.
 
-Each Core change affecting the changelog automatically creates an
-`Issue in the repository Changelog-To-Doc <https://github.com/TYPO3-Documentation/Changelog-To-Doc/issues>`_.
-New issues here should be treated with priority.
+Each Core change that also changes the changelog automatically creates an
+`issue in the Changelog-To-Doc repository <https://github.com/TYPO3-Documentation/Changelog-To-Doc/issues>`_.
+New issues should be treated with priority.
 
 ..  contents:: Table of contents
 
@@ -37,53 +43,54 @@ New issues here should be treated with priority.
 Triage new issues
 =================
 
-A new issue in Changelog-To-Doc only has a version label, such as
-:guilabel:`15.0` or :guilabel:`14.3.x`. Triage decides whether the change
-needs documentation and where. Each issue ends in one of three ways:
+New issues in Changelog-To-Doc have a single version label, such as
+:guilabel:`15.0` or :guilabel:`14.3.x`. Triage is the process of deciding if and
+where the documentation needs to change to reflect the change in the Core.
+Each issue is dealt with in one of three ways:
 
-*   **No docs needed:** label :guilabel:`No docs needed`, comment why, and
-    close the issue.
-*   **Needs documenting:** label the manual and the type of change, and
-    comment which pages need to change and how. The issue stays open.
-*   **Already documented:** comment where, and close the issue without the
-    label :guilabel:`No docs needed`.
+*   **No docs needed:** add the :guilabel:`No docs needed` label, comment on the
+    reason, and close the issue.
+*   **Needs documenting:** add a label for the relevant manual and the type of change, and
+    add a comment about which pages need to change and how. The issue remains open.
+*   **Already documented:** comment on where the change has already been
+    documented, and close the issue. Do not add a :guilabel:`No docs needed` label.
 
 ..  _changelog-triage-read:
 
-Read the change
----------------
+Read about the change
+---------------------
 
-The issue holds the commit message and the changelog entry. Read the
-diff of the Core commit as well. A commit message can name an option
-differently from the code, and the comment must use the name from the
-code. Search the Core source of every affected version for each class,
-option, and default value that you name.
+The issue will contain the commit message and the changelog entry. Check the code
+changes (the diff) in the linked Core commit too, not only the commit message.
+The commit message may use a different name for an option than the code does. In
+your comment, always use the name from the Core code. Check every class, option,
+and default value that you mention against the Core source of each affected
+version.
 
-If the commit also changed the manual of a system extension, under
-:file:`typo3/sysext/<extension>/Documentation/`, the change is already
-documented.
+Check whether the commit also updated the documentation of a system extension,
+in :file:`typo3/sysext/<extension>/Documentation/`. If so, the change has
+already been documented.
 
 ..  _changelog-triage-search:
 
 Search the manuals
 ------------------
 
-Search all manuals for the classes, methods, options, and labels that the
-change affects, not only the manual that seems to fit. Check the TSconfig
-Reference, the Exceptions Reference, the tutorials, and the manuals of the
-system extensions as well.
+Search all of the manuals for classes, methods, options, and labels that are
+affected by the change, not only the manual that seems to fit. Also check the
+TSconfig Reference, the Exceptions Reference, the tutorials, and system extension
+manuals.
 
-The change doesn't need documenting if:
+The change does not need documenting if:
 
 *   It only fixes or adds to the changelog itself.
-*   No manual mentions what changed, and the changelog entry is enough to
-    migrate. An internal method or a change to the database layout of a
-    single extension is often such a case.
+*   No manual covers what changed, and the changelog entry tells readers
+    everything they need to know to migrate. This is often the case for internal
+    methods and for database schema changes in single extensions.
 *   The manuals already describe the new behavior correctly.
-*   It only changes the user interface of the backend and adds no option.
-    This applies even if the setting for that part of the backend has its
-    own configuration value. A :rst:`versionadded` on such an option says
-    nothing that helps the reader.
+*   It only changes how something looks in the backend and does not add an
+    option. If the changed part of the backend already has an option, do not
+    add a :rst:`versionadded` to it, because the option itself is not new.
 
 If you are not sure, label the manual and say so in the comment. Ask in
 the `#typo3-documentation <https://typo3.slack.com/app_redirect?channel=C028JEPJL>`__
@@ -94,18 +101,18 @@ channel on Slack.
 Labels
 ------
 
-Add one label per manual that has to change, for example
+Add a label for each manual that needs to be changed, for example
 :guilabel:`TYPO3 Explained`, :guilabel:`TCA reference`,
 :guilabel:`TSconfig Reference`, or :guilabel:`Editors Tutorial`. Add
-one label for the type of change: :guilabel:`Feature`,
+a single label for the type of change: :guilabel:`Feature`,
 :guilabel:`Breaking`, :guilabel:`Deprecation`, or :guilabel:`Important`.
-Topic labels such as :guilabel:`PSR-14 Event` or :guilabel:`Extbase` help
-to find related issues.
+You can also add topic labels, such as :guilabel:`PSR-14 Event` or
+:guilabel:`Extbase`, to make related issues easier to find.
 
-The manuals of the system extensions, such as the manuals of
-EXT:scheduler, EXT:redirects, or EXT:reactions, are part of the Core.
-Changes to them go through Gerrit, not through GitHub. Label them with
-:guilabel:`EXT:<extension>` where that label exists, and with
+The manuals of system extensions such as
+EXT:scheduler, EXT:redirects, or EXT:reactions are part of the Core.
+Changes to them go through Gerrit rather than GitHub. Label them with
+:guilabel:`EXT:<extension>` if the label exists, and with
 :guilabel:`Gerrit`.
 
 ..  _changelog-triage-comment:
@@ -113,29 +120,35 @@ Changes to them go through Gerrit, not through GitHub. Label them with
 The comment
 -----------
 
-Write a comment for the person who documents the change. That person
-may not know the change yet.
+Write the comment for the person who will document the change. Assume that
+this is the first time that they have looked at the issue.
 
 *   Start with the outcome: "No docs needed:" with the reason, or "Needs
     documenting in <manual>".
-*   Name the page and the section, and what to add, change, or remove.
-    Name the directive to add, such as a :rst:`versionadded` for 15.0, or
-    a confval that moves to :file:`404.rst` with the field :rst:`:removed:`.
-*   Put a permalink to each page on its own line, as
-    :samp:`https://docs.typo3.org/permalink/{interlink}:{anchor}`, see
-    `Permalinks <https://docs.typo3.org/permalink/h2document:permalinks>`_.
-    Open every permalink before you post it. The anchor must be the one
-    that docs.typo3.org publishes, with hyphens instead of underscores.
-*   Link related issues with their full URL.
-*   Name outdated text in other manuals in a paragraph of its own, also if
-    the change does not need documentation otherwise.
+*   Say which page and section need to change, and what to add, change, or
+    remove. Be specific about the reST markup, write for example:
 
-The comment follows the same writing rules as the documentation, see the
+    *   Add a :rst:`versionadded` directive for 15.0.
+    *   Move the confval to :file:`404.rst` and add the field :rst:`:removed:`.
+
+*   Put permalinks to pages such as
+    :samp:`https://docs.typo3.org/permalink/{interlink}:{anchor}` on their own line,
+    see
+    `Permalinks <https://docs.typo3.org/permalink/h2document:permalinks>`_.
+    Open every permalink to check that it works before you post the comment.
+    Copy the anchor from the published page, not from the reST source. Anchors
+    that contain underscores in the source have hyphens on docs.typo3.org, for
+    example `my_anchor` becomes `my-anchor`.
+*   Link to related issues with their full URL.
+*   If you notice outdated text in a manual while searching, mention it in a
+    separate paragraph of your comment, even if it has nothing to do with the
+    Core change. Do this even if your outcome is "No docs needed".
+
+The comment follows the same writing rules as the documentation, see
 `rules for sentences <https://docs.typo3.org/permalink/h2document:content-styleguide-sentences>`_.
 
-Post the comment before you close the issue. Closing it first and then
-commenting leaves a closed issue without a reason if the second step
-fails.
+Post the comment before you close the issue. If you close the issue first and
+the comment then fails to post, the issue is left closed without an explanation.
 
 ..  index:: pair: Updates; Commit messages
 
@@ -144,13 +157,16 @@ fails.
 Commit messages
 ===============
 
-All changes that are related to such an issue should contain a reference in
-their commit message to the issue (see :ref:`commit message conventions
-<commit-messages>` for the full picture), for example:
+Once you have finished making your changes and the documentation now reflects the
+Changelog-To-Doc issue, add the full URL of the issue to your commit message so that
+others can easily see why you made the change, for example:
 
 ..  literalinclude:: /_CodeSnippets/_ChangelogCommitMessageExample.txt
     :caption: Example commit message
     :language: text
+    :emphasize-lines: 3
+
+See also :ref:`commit message conventions <commit-messages>`.
 
 ..  index:: pair: Updates; Pull requests
 ..  _howto-update-docs-one-pr-per-issue:
@@ -158,91 +174,107 @@ their commit message to the issue (see :ref:`commit message conventions
 One pull request per issue
 ==========================
 
-Document each `Changelog-To-Doc issue
-<https://github.com/TYPO3-Documentation/Changelog-To-Doc/issues>`__ in
-its own pull request, with a title matching the issue's own title. Do
-not bundle documentation for several issues into a single pull request,
-even if they touch the same page.
+Create a separate pull request for each `Changelog-To-Doc issue
+<https://github.com/TYPO3-Documentation/Changelog-To-Doc/issues>`__, and give it
+the same title as the issue. Do not combine several issues in one pull request,
+even if they affect the same page.
 
-This also makes reverts easier: if a feature gets reverted before
-release (see :ref:`Which TYPO3 versions were affected?
-<changelog-affected-versions>`), a self-contained pull request can be
-reverted cleanly, without pulling in unrelated documentation changes
-along with it.
+Sometimes a new feature is dropped from the Core before release, and its
+documentation has to be removed again. This is easy if the documentation has its
+own pull request: you can undo that pull request, and the documentation of other
+features stays as it is.
 
 ..  index:: pair: Changelog; TYPO3 versions
 ..  _changelog-affected-versions:
 
-Which TYPO3 versions were affected?
-===================================
+Which TYPO3 versions are affected?
+==================================
 
-Before writing the documentation, find out which TYPO3 version(s) the
-change actually shipped in - this decides which docs branch(es) to work
-on and which :ref:`Releases: trailer and backport labels
-<backport-changes>` to use.
+Before you start writing, find out which TYPO3 versions include the Core change.
+This will tell you:
 
-The source of truth is the changelog entry's own path in `typo3/typo3
-<https://github.com/TYPO3/typo3>`__, under
-:file:`Documentation/Changelog/<version>/`. That version is the earliest
-one the change shipped in - it then also applies to every later release,
-forward from that point on. For example:
+*   which branches of the documentation to work on
+*   which versions to list in the `Releases:` line of the commit message
+*   which backport labels to add to the pull request. See
+    :ref:`Backport changes <backport-changes>`.
 
-*   :file:`14.3.x/Important-110591-CustomColumnsInTheWorkspacesModule.rst`
-    was introduced after the initial 14.3 LTS release, so it first
-    appears in a later 14.3 patch release (14.3.22) and is also part
-    of 15.0.
-*   :file:`14.2/Feature-108975-AddConfigurationProviderForExtbaseClassConfiguration.rst`
-    was part of 14.2.0, and therefore also of 14.3.0 and 15.0.
-*   :file:`13.3/Feature-104878-IntroduceDashboardWidgetForPagesWithLatestChanges.rst`
-    was part of 13.3.0, 13.4.0, and every 14.x and 15.x release since.
+For a quick check, look at the version label on the Changelog-To-Doc issue, such
+as :guilabel:`14.2`. The label is added automatically and comes from the
+changelog folder name. If the label and the folder name are different, use the
+folder name.
 
-The version label(s) already on the Changelog-To-Doc issue itself (for
-example :guilabel:`14.2`) are a convenient shortcut - the issue is
-automatically labeled from that same path - but not the source of truth
-themselves.
+To be certain about which versions include a change, locate the folder that contains the
+changelog entry in the
+`TYPO3 Core repository <https://github.com/TYPO3/typo3>`__. Changelog entries
+are stored in :file:`typo3/sysext/core/Documentation/Changelog/<version>/`. The
+folder name is the first version that includes the change, for example, folder
+:file:`14.3.x` contains all patch releases after version 14.3.0 has already been
+released. Later versions include the same change. For example:
 
-Do not rely only on the `Releases:` trailer of the Core commit the issue
-links to. While a change is being developed, the version it targets is
-often simply `main` - a dedicated branch for that version does not exist
-yet. The trailer, written at commit time, reflects that and may only say
-`main`, even though `main` later becomes that specific version, and
-further versions branch off from that same point afterwards.
+*   :file:`14.3.x/Important-110591-CustomColumnsInTheWorkspacesModule.rst`:
+    the change was made after the initial 14.3 LTS release so it first appears
+    in a 14.3 patch release (14.3.7) and is also in 15.0.
+*   :file:`14.2/Feature-108975-AddConfigurationProviderForExtbaseClassConfiguration.rst`:
+    the change was first included in 14.2.0 and is therefore also in 14.3 and 15.0.
+*   :file:`13.3/Feature-104878-IntroduceDashboardWidgetForPagesWithLatestChanges.rst`:
+    the change was first included in 13.3.0. It is also in 13.4.0 and all 14.x
+    and 15.x releases since.
 
-If you are documenting a feature that has not shipped yet - for example a
-feature planned for 15.0 before 15.0's first release - use that future
-version anyway, as decided on the roadmap. Documentation should be ready
-by the time a release ships, not written only afterwards.
+To find the exact release, for example for a change in the folder
+:file:`14.3.x`, use `Gerrit <https://review.typo3.org>`__:
 
-If such a feature is reverted before release, the changelog file gets
-deleted and a new Changelog-To-Doc issue is opened for the revert - use
-that to roll back the corresponding documentation change.
+#.  Open the link to Gerrit in the commit message, after `Reviewed-on:`.
+#.  Check the branch under :guilabel:`Repo | Branch`. If the change was
+    backported, open the change for the branch you need, such as `14.3`, under
+    :guilabel:`Cherry picks`.
+#.  Open the :guilabel:`⋮` menu in the upper right corner and select
+    :guilabel:`Included In`.
 
-You can also follow the issue's link to the change in `Gerrit
-<https://review.typo3.org>`__ (for example
-https://review.typo3.org/c/Packages/TYPO3.CMS/+/85987), open the
-:guilabel:`⋮` menu in the upper right corner and select
-:guilabel:`Included In` - it lists every version the change was ever
-included in.
+The lowest version number in the list is the first release with the change. The
+list may not be in order, so check all of the numbers. If the list only shows a
+branch, such as `main`, no release from that branch includes the change yet. It
+may already be released from another branch, so check the :guilabel:`Cherry
+picks` as well.
+
+Do not rely on the `Releases:` line in the commit message of the Core
+change. It often only says `main`, which is the branch for the next TYPO3
+version and does not tell you the version number. For example, a change made on
+`main` before the 14.2 release is part of 14.2, but its commit message still
+says `main`.
+
+..  _changelog-unreleased-features:
+
+Features that are not released yet
+----------------------------------
+
+You can document a feature before it is released. Use the version it is planned
+for, such as 15.0, even if the version has not yet been released. Documentation should
+ideally be in place before a version is released, not afterwards.
+
+If a feature is dropped before release, its changelog entry is deleted, creating
+a new Changelog-To-Doc issue. Add the URL of the new issue to
+your commit message when you revert the corresponding documentation change.
 
 ..  _changelog-affected-versions-directive:
 
-The version in the directive
-----------------------------
+Which version to put in a version directive
+-------------------------------------------
 
-A version directive, or the field :rst:`:added:`, :rst:`:changed:`,
-:rst:`:deprecated:`, or :rst:`:removed:` of a confval, names the version
-from the folder of the changelog entry:
+The changelog entry folder will help you decide which version number to use. This
+applies to version directives, such as :rst:`..  versionadded::`, and to the
+confval fields :rst:`:added:`, :rst:`:changed:`, :rst:`:deprecated:`, and
+:rst:`:removed:`:
 
-*   **Folder of a minor release**, such as :file:`14.2` or :file:`15.0`:
-    name that version, such as `14.2`.
-*   **Folder of patch releases**, such as :file:`14.3.x`: name the first
-    patch release that contains the change, such as `14.3.8`. Find it in
-    Gerrit under :guilabel:`Included In`. If no release contains the change
-    yet, name the next patch release.
+*   **Minor release folders**, for example :file:`14.2` or :file:`15.0`: use the
+    folder name as the version number.
+*   **Patch release folders**, for example :file:`14.3.x`: use the exact patch
+    release that first included the change, for example `14.3.8`. If it has not
+    been released yet, use the next patch release. To find the exact release, see
+    :ref:`Which TYPO3 versions are affected? <changelog-affected-versions>`.
 
 For example, the changelog entry
 :file:`14.3.x/Important-106077-NoLiveEditingOfWorkspaceAwareTablesInWorkspaces.rst`
-first shipped in 14.3.8:
+was first released in 14.3.8:
 
 ..  code-block:: rst
 
@@ -257,8 +289,8 @@ first shipped in 14.3.8:
 Deprecations in the Changelog
 =============================
 
-All information about deprecations should be marked with the :rst:`..  deprecated::`
-directive and the version of deprecation.
+Mark every deprecation with the :rst:`..  deprecated::` directive. Include the
+version in which it was deprecated, and say what to use instead:
 
 ..  deprecated:: 12.3
     :changelog: deprecation-100307-1679924603
@@ -276,11 +308,9 @@ directive and the version of deprecation.
         is deprecated since TYPO3 12.3, use the event
         :php-short:`\TYPO3\CMS\Core\Authentication\Event\BeforeUserLogoutEvent` instead.
 
-In the ideal workflow a deprecation option will be removed with a breaking
-change in the next major version. We can then remove the deprecated section.
-
-Using the correct directive will help the Documentation Team to find and remove
-deprecation hints in later versions.
+A deprecated feature is usually removed in the next major version. When that
+happens, remove its documentation, including the directive, from the branch for
+that version. Using the correct directive makes these places easy to find.
 
 ..  index::
     Documentation; Breaking changes
@@ -290,11 +320,12 @@ deprecation hints in later versions.
 Breaking changes in the Changelog
 =================================
 
-Ideally a breaking change was prepared by a :ref:`deprecation <changelog-deprecations>`
-in the previous version. In this case we can remove the deprecated section.
+A breaking change is usually announced by a
+:ref:`deprecation <changelog-deprecations>` in an earlier version. In that case,
+remove the documentation of the deprecated feature.
 
-When important concepts changed that might confuse the users we sometimes leave
-a :rst:`.. versionchanged::` directive to inform users where to head now.
+If readers are likely to look for the old feature, leave a
+:rst:`..  versionchanged::` directive that says what to use instead:
 
 ..  versionchanged:: 12.0
     :changelog: deprecation-96972
@@ -310,8 +341,8 @@ a :rst:`.. versionchanged::` directive to inform users where to head now.
         The widely used :php:`->execute()` method has been split into
         :php:`->executeQuery()` and :php:`->executeStatement()`.
 
-For emphasis you can also put the version changed directive into a warning or
-info box:
+To make the change stand out more, put the directive inside a warning or info
+box:
 
 ..  warning::
     ..  versionchanged:: 12.0
@@ -329,8 +360,8 @@ info box:
             The widely used :php:`->execute()` method has been split into
             :php:`->executeQuery()` and :php:`->executeStatement()`.
 
-Using the correct directive will help us to track down and remove these hints
-in later versions.
+Using the correct directive makes these notes easy to find and remove in later
+versions.
 
 ..  index::
     reST directives; versionadded
@@ -339,9 +370,9 @@ in later versions.
 New features in the Changelog
 =============================
 
-When adding a new feature to the docs that is not yet available in all supported
-TYPO3 versions, it can be helpful to mark it with the :rst:`..  versionadded::`
-directive:
+If a feature was added in a recent TYPO3 version, readers on older versions do
+not have it yet. Mark the feature with the :rst:`..  versionadded::` directive
+to show which version it was added in:
 
 ..  versionadded:: 13.0
     :changelog: feature-101544-1691063522
@@ -349,9 +380,9 @@ directive:
     A PHP attribute :php:`\TYPO3\CMS\Core\Attribute\AsEventListener` is
     available to autoconfigure a class as an event listener.
 
-This directive not only highlights new features but also assists users who
-are reading the manual in a version that does not align with their installation,
-ensuring clarity in cases where feature compatibility may differ.
+The directive tells readers which version they need to use the feature. This
+helps if they are reading the manual for a different version than the one they
+have installed.
 
-The Documentation Team removes these directives when the feature is present in
-all supported TYPO3 versions.
+The Documentation Team removes the directive once all supported TYPO3 versions
+include the feature.
